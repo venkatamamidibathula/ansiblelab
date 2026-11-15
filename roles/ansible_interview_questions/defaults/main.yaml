@@ -1,0 +1,6 @@
+---
+softwarepackages:
+  - git
+  - curl
+  - ca-certificates
+  - openssl

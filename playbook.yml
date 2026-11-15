@@ -3,4 +3,6 @@
   hosts: worker_nodes
   roles:
     #- blockrescu
-    - variables_loops_handlers
+    #- variables_loops_handlers
+    - ansible_interview_questions 
+

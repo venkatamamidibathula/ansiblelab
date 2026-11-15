@@ -1,3 +1,26 @@
-
+# Handlers in yaml and listen key word
 ---
+- name: Print the list of install software packages you wish to install
+  debug:
+    msg: "Printing the list of software packages installed by the software loop {{ item }} "
+  loop: "{{ softwarepackages }}"
 
+- name: Install the list of software packages only if the ubuntu version is above
+  debug:
+    msg:
+    - " Installing the software packages only if a specified ubuntu version is mentioned"
+    - " Output the system information {{ ansible_facts['distribution'] }} : {{ ansible_facts['distribution_version'] }} "
+
+- name: Install the software packages.
+  ansible.builtin.apt:
+    name: "{{ item }}"
+    state: absent
+  loop: "{{ softwarepackages }}"
+  when:
+    - ansible_facts['distribution'].casefold() == 'ubuntu'
+    - ansible_facts['distribution_version'] is version('22.04', '<=') 
+    - ansible_facts['distribution_version'] is version('20.00', '>=')
+  notify: "reporting"
+
+
+ 

@@ -1,0 +1,12 @@
+---
+- name: Reporting packages
+  debug:
+    msg:
+      - "Installed all packages successfully"
+  listen: "reporting"
+
+- name: Install mysql
+  apt:
+    name: mysql-server
+    state: present
+  listen: "reporting"
