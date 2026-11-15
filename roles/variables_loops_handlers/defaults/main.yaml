@@ -1,0 +1,9 @@
+packages:
+  - name: tree
+    state: present
+  - name: jq
+    state: present
+  - name: wget
+    state: present
+  - name: curl
+    state: absent

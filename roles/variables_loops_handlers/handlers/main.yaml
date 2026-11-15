@@ -1,0 +1,7 @@
+---
+- name: Restart node
+  become: true
+  ansible.builtin.reboot:
+    msg: "Reboot initiated by Ansible"
+    reboot_timeout: 600
+    post_reboot_delay: 10

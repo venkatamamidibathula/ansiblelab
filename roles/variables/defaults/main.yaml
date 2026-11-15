@@ -1,0 +1,4 @@
+os_flavor: "linux"
+networking:
+  protocol: "http"
+  port: 8080

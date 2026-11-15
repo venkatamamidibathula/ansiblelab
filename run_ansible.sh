@@ -18,6 +18,14 @@ done
 echo "Generated Ansible inventory file:"
 cat hosts
 
-# Run the Ansible playbook
-ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook -i hosts playbook.yml -vvv
+
+ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook -i hosts playbook.yml --syntax-check -vvv
+
+if [[ $? -eq 0 ]]
+then
+	# Run the Ansible playbook
+	ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook -i hosts playbook.yml -vvv
+else
+	echo "Incorrect Synatx"
+fi
 

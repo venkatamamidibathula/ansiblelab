@@ -2,4 +2,5 @@
 - name: Execute Sample Playbooks
   hosts: worker_nodes
   roles:
-    - blockrescue
+    #- blockrescu
+    - variables_loops_handlers

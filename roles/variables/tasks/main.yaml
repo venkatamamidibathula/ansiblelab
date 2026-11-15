@@ -1,0 +1,10 @@
+---
+- name: Display the variable
+  ansible.builtin.debug:
+    msg:
+      - 'Output of os flavor is "{{ os_flavor }}" '
+      - 'Output of networking components is {{ networking["protocol"] }}'
+      - 'Ansible_Hostname: {{ ansible_hostname }} , Ansible_Kerne: {{ ansible_kernel }}, free_memory : {{ ansible_memory_mb["real"]["total"] }} '
+
+- name: Dsiplay ansible facts
+  ansible.builtin.setup:
