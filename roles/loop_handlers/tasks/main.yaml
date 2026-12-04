@@ -1,0 +1,22 @@
+---
+- name: Print the message of software packages
+  debug: 
+    msg:
+      - "Outputting each software package"
+      - 'Try to install software package "{{ item.name }}" '
+  loop: "{{ packages }}" 
+  tags:
+    - "outputs"
+
+- name: Install software package if os_version is high available
+  apt:
+    name: "{{ item.name }}={{ item.version }}"
+    state: "{{ item.state | default('present') }}"
+    update_cache: true
+    allow_downgrade: true
+    force_apt_get: true
+  loop: "{{ packages }}"
+  tags:
+    - "install"
+
+

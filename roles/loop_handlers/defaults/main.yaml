@@ -1,0 +1,47 @@
+---
+packages:
+  - name: apache2
+    version: "2.4.41*"
+    state: present
+  - name: nodejs
+    version: "10.19*"
+    state: present
+  - name: npm
+    version: "6.14*"
+    state: present
+  - name: git
+    version: "1:2.25*"
+    state: present
+  - name: curl
+    version: "7.68*"
+    state: present
+  - name: wget
+    version: "1.20*"
+    state: present
+  - name: python3
+    version: "3.8*"
+    state: present
+  - name: python3-pip
+    version: "20.0*"
+    state: present
+  - name: mysql-server
+    version: "8.0*"
+    state: present
+  - name: nginx
+    version: "1.18*"
+    state: present
+  - name: docker.io
+    version: "24.0*"
+    state: present
+  - name: openssh-server
+    version: "1:8.2p1*"
+    state: present
+  - name: htop
+    version: "2.2*"
+    state: present
+  - name: vim
+    version: "2:8.1*"
+    state: present
+  - name: ufw
+    version: "0.36*"
+    state: present
